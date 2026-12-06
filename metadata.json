@@ -1,0 +1,6 @@
+{
+  "name": "AeroCotiza — Presupuestos para Dron",
+  "description": "Calculadora paso a paso de cotizaciones para trabajos con dron con desglose profesional, resumen para WhatsApp y exportación a PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

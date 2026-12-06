@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #080B10;
+    color: #F1F5F9;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Living logo & Ko-fi heart animations */
+@keyframes kofiHeartPulse {
+  0%, 100% {
+    opacity: 0.92;
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-1.2px) scale(1.18);
+  }
+  65% {
+    opacity: 0.95;
+    transform: translateY(-0.4px) scale(0.96);
+  }
+}
+
+.animate-kofi-heart {
+  transform-origin: 50%;
+  animation: 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite kofiHeartPulse;
+}
+
+@keyframes rotorSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotorSpinCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes coreBreathe {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-rotor-cw {
+  animation: 4.5s linear infinite rotorSpinCw;
+}
+
+.animate-rotor-ccw {
+  animation: 4.5s linear infinite rotorSpinCcw;
+}
+
+.animate-core-breathe {
+  animation: 2.8s ease-in-out infinite coreBreathe;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kofi-heart,
+  .animate-rotor-cw,
+  .animate-rotor-ccw,
+  .animate-core-breathe {
+    animation: none;
+  }
+}
+
+/* Tactile dark-studio range sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 32px;
+  touch-action: pan-y;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: #161E2E;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -8px;
+  height: 24px;
+  width: 24px;
+  border-radius: 9999px;
+  background: #38BDF8;
+  border: 2.5px solid #080B10;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+@media (min-width: 768px) {
+  input[type="range"] {
+    height: 24px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    margin-top: -6px;
+    height: 18px;
+    width: 18px;
+  }
+}
+
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+  background: #7DD3FC;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: #161E2E;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #38BDF8;
+  border: 2px solid #080B10;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080B10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1B2333;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2C374F;
+}
