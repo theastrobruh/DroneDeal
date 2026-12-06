@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" width="640" height="180" role="img" aria-label="DroneDeal — Aerial Quote &amp; Telemetry Studio">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811" />
+      <stop offset="55%" stop-color="#0B1221" />
+      <stop offset="100%" stop-color="#111936" />
+    </linearGradient>
+
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+
+    <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="65%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.55" />
+    </pattern>
+  </defs>
+
+  <!-- Card Container -->
+  <rect x="2" y="2" width="636" height="176" rx="20" fill="url(#bg-grad)" stroke="url(#accent-grad)" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="2" y="2" width="636" height="176" rx="20" fill="url(#grid)" />
+
+  <!-- Subtle ambient stars -->
+  <circle cx="520" cy="34" r="1.2" fill="#38BDF8" opacity="0.6">
+    <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.4s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="585" cy="58" r="1.5" fill="#818CF8" opacity="0.5">
+    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.1s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="480" cy="142" r="1" fill="#00E5FF" opacity="0.5">
+    <animate attributeName="opacity" values="0.3;0.85;0.3" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Drone Icon Group (Left) -->
+  <g transform="translate(105, 90)">
+    <!-- Ambient glow -->
+    <circle cx="0" cy="0" r="62" fill="url(#core-glow)" />
+
+    <!-- Outer telemetry ring -->
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="6 6" stroke-opacity="0.4">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="24s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Drone Arms (X-frame) -->
+    <line x1="-30" y1="-30" x2="30" y2="30" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" />
+    <line x1="30" y1="-30" x2="-30" y2="30" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" />
+
+    <!-- 4 Spinning Rotors -->
+    <g transform="translate(-30, -30)">
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.35" />
+      <g>
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.45s" repeatCount="indefinite" />
+      </g>
+      <circle cx="0" cy="0" r="2.8" fill="#F8FAFC" />
+    </g>
+
+    <g transform="translate(30, -30)">
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.35" />
+      <g>
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="0.45s" repeatCount="indefinite" />
+      </g>
+      <circle cx="0" cy="0" r="2.8" fill="#F8FAFC" />
+    </g>
+
+    <g transform="translate(-30, 30)">
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.35" />
+      <g>
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="0.45s" repeatCount="indefinite" />
+      </g>
+      <circle cx="0" cy="0" r="2.8" fill="#F8FAFC" />
+    </g>
+
+    <g transform="translate(30, 30)">
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#818CF8" stroke-width="1.2" stroke-opacity="0.35" />
+      <g>
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#818CF8" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.45s" repeatCount="indefinite" />
+      </g>
+      <circle cx="0" cy="0" r="2.8" fill="#F8FAFC" />
+    </g>
+
+    <!-- Central Chassis & Optical Gimbal Core -->
+    <rect x="-12" y="-12" width="24" height="24" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8" />
+    <circle cx="0" cy="0" r="5.5" fill="#00E5FF" filter="url(#glow)">
+      <animate attributeName="r" values="4.8;6.2;4.8" dur="2.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Brand Typography -->
+  <text x="195" y="92" font-family="'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5" fill="url(#title-grad)">
+    DroneDeal
+  </text>
+
+  <!-- Subtitle -->
+  <text x="198" y="122" font-family="'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="600" letter-spacing="3.2" fill="#94A3B8">
+    AERIAL QUOTE &amp; TELEMETRY STUDIO
+  </text>
+
+  <!-- Animated underline accent -->
+  <rect x="198" y="134" width="160" height="3" rx="1.5" fill="url(#accent-grad)">
+    <animate attributeName="width" values="120;240;120" dur="4.5s" repeatCount="indefinite" />
+  </rect>
+</svg>
